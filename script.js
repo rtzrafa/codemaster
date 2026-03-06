@@ -27,4 +27,17 @@ MENUIcon.addEventListener('click',() => {
             document.body.style.overflow = 'auto';
         }
     });
+    // ======================= NAVEGAÇÃO ATIVA =========================
+    // Seleciona todos os links de navegação 
+    const navlinks = document.querySelectorAll('.navlist a');
+     
+    // Função para adicionar a classe "active" ao link clicado
+    function activelink () {
+        navlinks.forEach(item => iten.classList.remove('active')); // Remove a classe "active"
+        this.classList.add('active'); // Adiciona a classe "active" ao link clicado 
+    }
+
+    // Adiciona um evento de clique a cada link de navegação 
+    navlinks.forEach(item => item.addEventListener('click', activelink));
+
     
