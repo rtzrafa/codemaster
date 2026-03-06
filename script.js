@@ -40,4 +40,26 @@ MENUIcon.addEventListener('click',() => {
     // Adiciona um evento de clique a cada link de navegação 
     navlinks.forEach(item => item.addEventListener('click', activelink));
 
+    // ================= ALTERNAR MODO CLARO/ESCURO ================= 
+    // Função para alternar entre os temas claro e escuro
+    function toggleMode() {
+        const html = document.documentElement;
+        html.classList.toggle('ligth'); // Alterna a classe "ligth" no elemento HTML
+
+        // Salva o tema escolhido no localStrorage 
+        const mode = html.classList.contains('ligth') ? 'ligth' : 'dark';
+        localStorage.setItem ('them', mode);
+
+        // Atualiza a cor do texto do titulo
+        updateTextColor();
+    } 
+
+    // Carrega o tema salvo no localStrorage ao carregar a página
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        document.documentElement.classList.toggle('litgh', savedTheme === 'ligth');
+    }
+
     
+    
+
