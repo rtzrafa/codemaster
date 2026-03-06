@@ -60,6 +60,45 @@ MENUIcon.addEventListener('click',() => {
         document.documentElement.classList.toggle('litgh', savedTheme === 'ligth');
     }
 
+    // ===================== ANIMAÇÃO DO TÍTULO ======================
+    // Seleciona o elemento do título e define variaveis para a animação 
+    const titleElement = document.querySelector ('#name');
+    const text = "CODEMASTER";
+    let index = 0;
+    let istyping = true;
+    let currentColor = document.documentElement.classList.contains('ligth') ? 'black' : '#fff';
     
-    
+    // Função para animaro texto do título (digitação e apagamento)
+    function animateText() {
+        if (istyping) {
+            if (index < text.length) {
+                titleElement.textContent = text.slice(0, index + 1); // Adiciona uma letra ao título
+                index++;
+            } else {
+                istyping = false; // Alterna para o modo de apagamento
+            }
+          } else {
+            if (index > 1) {
+                titleElement. textContent = text.slice(0, index - 1); // Remove uma letra do título
+                index--;
+            } else {
+                istyping = true // Alterna para o modo de digitação
+                // Alterna a cor do texto entre branco/preto e laranja
+                currentColor = currentColor === (document.documentElement.classList.contains ('ligth') ? 'black' : '#fff') ? '#C94C16' : (document.documentElement.classList.contains ('ligth') ? 'black' : '#fff');
+                titleElement.style.color = currentColor; 
+            }
+          }
+          setTimeout(animateText, 300); // Define um intervalo para a próxima animação
+    }
+
+    // Função para utilizar a cor do texto do título com base no tema 
+    function updateTextColor() {
+        currentColor = document.documentElement.classList.contains ('ligth') ? 'black' : '#fff';
+        titleElement.style.color = currentColor
+    }
+
+    // Inicia a animação do título ao carregar a página 
+    document. addEventListener ('DOMContentLoaded' , animateText);
+    updateTextColor();
+
 
